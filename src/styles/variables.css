@@ -1,0 +1,87 @@
+/**
+ * Design System - CSS Variables
+ * Centralized theme and spacing configuration
+ */
+
+:root {
+  /* Colors - Base Palette */
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-text-secondary: #666666;
+  --color-border: #e0e0e0;
+  --color-border-light: #f0f0f0;
+
+  /* Colors - Semantic */
+  --color-error: #d32f2f;
+  --color-error-bg: #ffebee;
+  --color-success: #388e3c;
+  --color-warning: #f57c00;
+
+  /* Colors - Messages */
+  --color-user-bg: #f0f8ff;
+  --color-assistant-bg: #ffffff;
+
+  /* Typography */
+  --font-family-base: "Playfair Display", serif;
+  --font-family-mono: "Fira Mono", monospace;
+  --font-size-base: 16px;
+  --font-size-sm: 14px;
+  --font-size-lg: 18px;
+  --font-weight-normal: 400;
+  --font-weight-bold: 700;
+
+  /* Line Height */
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* Spacing Scale */
+  --spacing-0: 0;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+
+  /* Border Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+  /* Transitions */
+  --transition-fast: 150ms ease-in-out;
+  --transition-normal: 300ms ease-in-out;
+  --transition-slow: 500ms ease-in-out;
+
+  /* Z-Index Scale */
+  --z-dropdown: 10;
+  --z-modal: 100;
+  --z-notification: 1000;
+
+  /* Layout */
+  --layout-max-width: 1200px;
+  --layout-gutter: var(--spacing-6);
+}
+
+/* Dark Mode Support (optional) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #1a1a1a;
+    --color-text: #ffffff;
+    --color-text-secondary: #b0b0b0;
+    --color-border: #333333;
+    --color-border-light: #2a2a2a;
+    --color-user-bg: #1e3a5f;
+    --color-assistant-bg: #242424;
+    --color-error-bg: #411f1f;
+  }
+}

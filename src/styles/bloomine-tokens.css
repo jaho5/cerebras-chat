@@ -1,0 +1,261 @@
+/**
+ * Bloomine Design System - Design Tokens
+ * A hybrid design system merging Bloomberg Terminal's data-dense, keyboard-first
+ * dark theme with Linear's clean, modern, task-oriented interface.
+ *
+ * Token Organization:
+ * - Color palette (primary, semantic, status)
+ * - Typography (family, scale, weight)
+ * - Spacing scale
+ * - Border radius
+ * - Shadows (elevation levels)
+ * - Animations & transitions
+ * - Z-index scale
+ */
+
+:root {
+  /* ========== COLOR PALETTE - DARK MODE (Default) ========== */
+
+  /* Primary Colors - Bloomberg-inspired dark theme */
+  --bloomine-bg-primary: #0a0b0d;
+  --bloomine-bg-secondary: #1a1a1e;
+  --bloomine-bg-tertiary: #25252b;
+  --bloomine-bg-elevated: #2d2d34;
+
+  /* Text Colors - High contrast for data density */
+  --bloomine-text-primary: #e1e1e3;
+  --bloomine-text-secondary: #a0a0a3;
+  --bloomine-text-tertiary: #707073;
+  --bloomine-text-inverted: #0a0b0d;
+
+  /* Accent Colors - Bloomberg terminal cyan/blue */
+  --bloomine-accent: #00b5ff;
+  --bloomine-accent-hover: #0a9ee8;
+  --bloomine-accent-active: #0086c2;
+  --bloomine-accent-subtle: #1a4a6f;
+
+  /* Status Colors */
+  --bloomine-success: #00c853;
+  --bloomine-success-bg: #0d3820;
+  --bloomine-success-border: #1b5e3f;
+
+  --bloomine-warning: #ffab00;
+  --bloomine-warning-bg: #4a3d1a;
+  --bloomine-warning-border: #826e28;
+
+  --bloomine-error: #ff5252;
+  --bloomine-error-bg: #5a2020;
+  --bloomine-error-border: #802828;
+
+  --bloomine-info: #00b5ff;
+  --bloomine-info-bg: #0a2838;
+  --bloomine-info-border: #1a4a6f;
+
+  /* Neutral/Border Colors */
+  --bloomine-border: #3a3a42;
+  --bloomine-border-light: #2d2d34;
+  --bloomine-border-lighter: #1f1f26;
+  --bloomine-divider: #25252b;
+
+  /* Component-specific colors */
+  --bloomine-input-bg: #1a1a1e;
+  --bloomine-input-border: #3a3a42;
+  --bloomine-input-border-focus: #00b5ff;
+
+  --bloomine-button-primary-bg: #00b5ff;
+  --bloomine-button-primary-text: #0a0b0d;
+  --bloomine-button-secondary-bg: #2d2d34;
+  --bloomine-button-secondary-text: #e1e1e3;
+
+  --bloomine-card-bg: #1a1a1e;
+  --bloomine-card-border: #3a3a42;
+
+  --bloomine-hover-bg: #25252b;
+  --bloomine-active-bg: #2d2d34;
+  --bloomine-focus-ring: #00b5ff;
+
+  /* ========== TYPOGRAPHY ========== */
+
+  --bloomine-font-family-sans: "Playfair Display", serif;
+  --bloomine-font-family-display: "Playfair Display", serif;
+  --bloomine-font-family-mono: "Fira Mono", "Menlo", "Monaco", "Courier New", monospace;
+
+  /* Font Sizes - Bloomberg dense + Linear modern */
+  --bloomine-font-size-xs: 0.75rem;
+  /* 12px - tiny labels, tags */
+  --bloomine-font-size-sm: 0.875rem;
+  /* 14px - secondary text, small UI */
+  --bloomine-font-size-base: 1rem;
+  /* 16px - body text */
+  --bloomine-font-size-lg: 1.125rem;
+  /* 18px - card titles */
+  --bloomine-font-size-xl: 1.25rem;
+  /* 20px - section headers */
+  --bloomine-font-size-2xl: 1.5rem;
+  /* 24px - major headers */
+  --bloomine-font-size-3xl: 1.875rem;
+  /* 30px - page titles */
+
+  /* Font Weights */
+  --bloomine-font-weight-thin: 300;
+  --bloomine-font-weight-normal: 400;
+  --bloomine-font-weight-medium: 500;
+  --bloomine-font-weight-semibold: 600;
+  --bloomine-font-weight-bold: 700;
+
+  /* Line Heights */
+  --bloomine-line-height-tight: 1.2;
+  --bloomine-line-height-normal: 1.5;
+  --bloomine-line-height-relaxed: 1.75;
+  --bloomine-line-height-loose: 2;
+
+  /* Letter Spacing */
+  --bloomine-letter-spacing-tight: -0.01em;
+  --bloomine-letter-spacing-normal: 0;
+  --bloomine-letter-spacing-wide: 0.02em;
+
+  /* ========== SPACING SCALE ========== */
+
+  --bloomine-space-0: 0;
+  --bloomine-space-1: 0.25rem;
+  /* 4px */
+  --bloomine-space-2: 0.5rem;
+  /* 8px */
+  --bloomine-space-3: 0.75rem;
+  /* 12px */
+  --bloomine-space-4: 1rem;
+  /* 16px */
+  --bloomine-space-5: 1.25rem;
+  /* 20px */
+  --bloomine-space-6: 1.5rem;
+  /* 24px */
+  --bloomine-space-8: 2rem;
+  /* 32px */
+  --bloomine-space-10: 2.5rem;
+  /* 40px */
+  --bloomine-space-12: 3rem;
+  /* 48px */
+  --bloomine-space-16: 4rem;
+  /* 64px */
+
+  /* ========== BORDER RADIUS ========== */
+
+  --bloomine-radius-none: 0;
+  --bloomine-radius-sm: 2px;
+  /* Bloomberg-style sharp corners */
+  --bloomine-radius-md: 4px;
+  /* Balanced, data-grid friendly */
+  --bloomine-radius-lg: 6px;
+  /* Cards, buttons */
+  --bloomine-radius-xl: 8px;
+  /* Large modals */
+  --bloomine-radius-full: 9999px;
+  /* Fully rounded (badges, avatars) */
+
+  /* ========== SHADOWS (Elevation System) ========== */
+
+  --bloomine-shadow-none: none;
+
+  /* Subtle elevation (hover states) */
+  --bloomine-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.4);
+
+  /* Base elevation (cards, buttons) */
+  --bloomine-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+
+  /* Elevated (dialogs, popovers) */
+  --bloomine-shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.6);
+
+  /* Very elevated (modals, overlays) */
+  --bloomine-shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.7);
+
+  /* Data grid cell elevation */
+  --bloomine-shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+
+  /* Focus indicator shadow */
+  --bloomine-shadow-focus: 0 0 0 3px var(--bloomine-accent-subtle);
+
+  /* ========== ANIMATIONS & TRANSITIONS ========== */
+
+  /* Duration scale - Bloomberg fast + Linear smooth */
+  --bloomine-duration-xs: 75ms;
+  --bloomine-duration-sm: 120ms;
+  --bloomine-duration-base: 200ms;
+  --bloomine-duration-md: 300ms;
+  --bloomine-duration-lg: 500ms;
+  --bloomine-duration-xl: 1000ms;
+
+  /* Easing functions */
+  --bloomine-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --bloomine-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --bloomine-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --bloomine-ease-linear: linear;
+
+  /* Composed transitions */
+  --bloomine-transition-xs: var(--bloomine-duration-xs) var(--bloomine-ease-in-out);
+  --bloomine-transition-sm: var(--bloomine-duration-sm) var(--bloomine-ease-in-out);
+  --bloomine-transition-base: var(--bloomine-duration-base) var(--bloomine-ease-in-out);
+  --bloomine-transition-md: var(--bloomine-duration-md) var(--bloomine-ease-in-out);
+  --bloomine-transition-lg: var(--bloomine-duration-lg) var(--bloomine-ease-in-out);
+
+  /* ========== Z-INDEX SCALE ========== */
+
+  --bloomine-z-hide: -1;
+  --bloomine-z-auto: 0;
+  --bloomine-z-base: 1;
+  --bloomine-z-dropdown: 10;
+  --bloomine-z-sticky: 20;
+  --bloomine-z-fixed: 50;
+  --bloomine-z-modal-bg: 100;
+  --bloomine-z-modal: 101;
+  --bloomine-z-popover: 110;
+  --bloomine-z-tooltip: 120;
+  --bloomine-z-notification: 1000;
+
+  /* ========== LAYOUT SCALE ========== */
+
+  --bloomine-sidebar-width: 280px;
+  --bloomine-sidebar-width-compact: 64px;
+  --bloomine-topbar-height: 48px;
+  --bloomine-command-palette-width: 720px;
+  --bloomine-data-grid-row-height: 32px;
+  --bloomine-card-max-width: 700px;
+
+  /* ========== FOCUS & ACCESSIBILITY ========== */
+
+  --bloomine-focus-ring-width: 3px;
+  --bloomine-focus-ring-offset: 0;
+}
+
+/* Dark mode is the only supported theme */
+
+/* ========== RESPONSIVE ADJUSTMENTS ========== */
+
+@media (max-width: 1440px) {
+  :root {
+    --bloomine-font-size-base: 15px;
+    --bloomine-space-6: 1.25rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    /* Tablet adjustments */
+    --bloomine-sidebar-width: 240px;
+    --bloomine-topbar-height: 44px;
+    --bloomine-command-palette-width: 600px;
+    --bloomine-font-size-base: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    /* Mobile adjustments */
+    --bloomine-sidebar-width: 0;
+    --bloomine-sidebar-width-compact: 0;
+    --bloomine-topbar-height: 40px;
+    --bloomine-command-palette-width: calc(100vw - 32px);
+    --bloomine-font-size-base: 14px;
+    --bloomine-space-4: 0.75rem;
+    --bloomine-space-6: 1rem;
+  }
+}
