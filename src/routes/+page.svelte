@@ -53,17 +53,17 @@
       action: () => messageInputComponent?.toggleContentLength("1"),
     },
     {
-      id: "content-length-10s",
-      label: "Content Length - 10 second",
-      description: "Toggle 10 second read time",
+      id: "content-length-1m",
+      label: "Content Length - 1 minute",
+      description: "Toggle 1 minute read time",
       shortcut: "Alt+2",
       category: "Response",
       action: () => messageInputComponent?.toggleContentLength("2"),
     },
     {
-      id: "content-length-20s",
-      label: "Content Length - 20 second",
-      description: "Toggle 20 second read time",
+      id: "content-length-10m",
+      label: "Content Length - 10 minute",
+      description: "Toggle 10 minute read time",
       shortcut: "Alt+3",
       category: "Response",
       action: () => messageInputComponent?.toggleContentLength("3"),
@@ -285,8 +285,8 @@
       if (selectedLength) {
         const lengthOptions = [
           { value: "1s", description: "1 second" },
-          { value: "10s", description: "10 second" },
-          { value: "20s", description: "20 second" },
+          { value: "1m", description: "1 minute" },
+          { value: "10m", description: "10 minute" },
         ];
         const lengthOption = lengthOptions.find(
           (opt) => opt.value === selectedLength,

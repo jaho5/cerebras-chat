@@ -36,13 +36,13 @@
       keys: ["Alt", "1"],
     },
     {
-      name: "Content Length - 10 second",
-      description: "Toggle 10 second read time",
+      name: "Content Length - 1 minute",
+      description: "Toggle 1 minute read time",
       keys: ["Alt", "2"],
     },
     {
-      name: "Content Length - 20 second",
-      description: "Toggle 20 second read time",
+      name: "Content Length - 10 minute",
+      description: "Toggle 10 minute read time",
       keys: ["Alt", "3"],
     },
   ];

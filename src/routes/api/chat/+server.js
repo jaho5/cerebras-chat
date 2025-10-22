@@ -50,10 +50,11 @@ export async function POST({ request }) {
     // Inject math system prompt at the beginning
     const mathSystemPrompt = {
       role: 'system',
-      content: `You must render all mathematics using ONLY dollar notation:
-• Inline math → $ … $
-• Display (block) math → $$ … $$
-Never use \\(...\\) or \\[...\\] under any circumstances.`
+      content: ''
+      //       `You must render all mathematics using ONLY dollar notation:
+      // • Inline math → $ … $
+      // • Display (block) math → $$ … $$
+      // Never use \\(...\\) or \\[...\\] under any circumstances.`
     };
 
     // Check if there's already a system message, if so merge, otherwise prepend

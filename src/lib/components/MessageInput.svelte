@@ -12,15 +12,15 @@
   const lengthOptions = [
     { value: "1s", label: "1s", description: "1 second", keys: ["Alt", "1"] },
     {
-      value: "10s",
-      label: "10s",
-      description: "10 second",
+      value: "1m",
+      label: "1m",
+      description: "1 minute",
       keys: ["Alt", "2"],
     },
     {
-      value: "20s",
-      label: "20s",
-      description: "20 second",
+      value: "10m",
+      label: "10m",
+      description: "10 minute",
       keys: ["Alt", "3"],
     },
   ];
@@ -53,9 +53,9 @@
     if (key === "1") {
       toggleLength("1s");
     } else if (key === "2") {
-      toggleLength("10s");
+      toggleLength("1m");
     } else if (key === "3") {
-      toggleLength("20s");
+      toggleLength("10m");
     }
   }
 

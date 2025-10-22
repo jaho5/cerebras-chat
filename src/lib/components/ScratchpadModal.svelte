@@ -85,8 +85,8 @@
       if (selectedLength) {
         const lengthOptions = [
           { value: "1s", description: "1 second" },
-          { value: "10s", description: "10 second" },
-          { value: "20s", description: "20 second" },
+          { value: "1m", description: "1 minute" },
+          { value: "10m", description: "10 minute" },
         ];
         const lengthOption = lengthOptions.find(
           (opt) => opt.value === selectedLength,
