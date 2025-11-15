@@ -21,6 +21,7 @@
 	"dependencies": {
 		"@fontsource/playfair-display": "^5.2.8",
 		"rehype-katex": "^7.0.1",
+		"rehype-raw": "^7.0.0",
 		"rehype-stringify": "^10.0.1",
 		"remark": "^15.0.1",
 		"remark-gfm": "^4.0.1",
