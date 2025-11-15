@@ -45,14 +45,6 @@
       },
     },
     {
-      id: "new-chat",
-      label: "New Chat",
-      description: "Start a new conversation",
-      shortcut: "Ctrl+N",
-      category: "Actions",
-      action: () => chatStore.startNewChat(),
-    },
-    {
       id: "toggle-rendering",
       label: "Toggle Rendering",
       description: "Show/hide rendered markdown and math",
@@ -138,12 +130,6 @@
       if ((e.ctrlKey || e.metaKey) && e.key === "h" && !e.shiftKey) {
         e.preventDefault();
         chatHistoryOpen = true;
-      }
-
-      // Ctrl+N or Cmd+N to start new chat
-      if ((e.ctrlKey || e.metaKey) && e.key === "n" && !e.shiftKey) {
-        e.preventDefault();
-        chatStore.startNewChat();
       }
 
       // Ctrl+Shift+K or Cmd+Shift+K for scratchpad
