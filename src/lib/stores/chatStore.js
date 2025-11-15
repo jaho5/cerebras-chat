@@ -25,7 +25,9 @@ function createChatStore() {
     messages: [],
     isLoading: false,
     errorMessage: '',
-    renderLatex: true  // Toggle for LaTeX rendering
+    renderLatex: true,  // Toggle for LaTeX rendering
+    currentChatId: null,  // ID of currently loaded chat (null for unsaved)
+    currentChatTitle: null  // Title of currently loaded chat
   });
 
   return {
@@ -104,6 +106,125 @@ function createChatStore() {
     },
 
     /**
+     * Save current chat to database
+     * @param {string} title - Chat title
+     * @returns {Promise<number>} Chat ID
+     */
+    saveCurrentChat: async (title) => {
+      let messages = [];
+      update(state => {
+        messages = state.messages;
+        return state;
+      });
+
+      try {
+        const response = await fetch('/api/chats', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title, messages })
+        });
+
+        const data = await response.json();
+
+        if (!data.success) {
+          throw new Error(data.error || 'Failed to save chat');
+        }
+
+        // Update currentChatId and title
+        update(state => ({
+          ...state,
+          currentChatId: data.chatId,
+          currentChatTitle: title
+        }));
+
+        return data.chatId;
+      } catch (error) {
+        console.error('[ChatStore] Error saving chat:', error);
+        throw error;
+      }
+    },
+
+    /**
+     * Load a chat from database
+     * @param {number} chatId - Chat ID
+     */
+    loadChat: async (chatId) => {
+      try {
+        const response = await fetch(`/api/chats/${chatId}`);
+        const data = await response.json();
+
+        if (!data.success) {
+          throw new Error(data.error || 'Failed to load chat');
+        }
+
+        // Replace current messages with loaded ones
+        set({
+          messages: data.messages,
+          isLoading: false,
+          errorMessage: '',
+          renderLatex: true,
+          currentChatId: data.chat.id,
+          currentChatTitle: data.chat.title
+        });
+      } catch (error) {
+        console.error('[ChatStore] Error loading chat:', error);
+        throw error;
+      }
+    },
+
+    /**
+     * Start a new chat (clear messages and reset chat ID)
+     */
+    startNewChat: () => {
+      set({
+        messages: [],
+        isLoading: false,
+        errorMessage: '',
+        renderLatex: true,
+        currentChatId: null,
+        currentChatTitle: null
+      });
+    },
+
+    /**
+     * Update current chat title
+     * @param {string} title - New title
+     */
+    updateChatTitle: async (title) => {
+      let chatId = null;
+      update(state => {
+        chatId = state.currentChatId;
+        return state;
+      });
+
+      if (!chatId) {
+        throw new Error('No chat loaded');
+      }
+
+      try {
+        const response = await fetch(`/api/chats/${chatId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title })
+        });
+
+        const data = await response.json();
+
+        if (!data.success) {
+          throw new Error(data.error || 'Failed to update title');
+        }
+
+        update(state => ({
+          ...state,
+          currentChatTitle: title
+        }));
+      } catch (error) {
+        console.error('[ChatStore] Error updating title:', error);
+        throw error;
+      }
+    },
+
+    /**
      * Reset store to initial state
      */
     reset: () => {
@@ -111,7 +232,9 @@ function createChatStore() {
         messages: [],
         isLoading: false,
         errorMessage: '',
-        renderLatex: true
+        renderLatex: true,
+        currentChatId: null,
+        currentChatTitle: null
       });
     }
   };

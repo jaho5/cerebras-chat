@@ -6,6 +6,8 @@
   import KeyboardShortcuts from "$lib/components/KeyboardShortcuts.svelte";
   import CommandPalette from "$lib/components/bloomine/CommandPalette.svelte";
   import ConfirmationModal from "$lib/components/bloomine/ConfirmationModal.svelte";
+  import SaveChatModal from "$lib/components/SaveChatModal.svelte";
+  import ChatHistory from "$lib/components/ChatHistory.svelte";
   import { onMount } from "svelte";
   import { chatStore } from "$lib/stores/chatStore.js";
   import { streamChatMessage } from "$lib/utils/streamClient.js";
@@ -17,9 +19,39 @@
   let commandPaletteOpen = false;
   let renderLatex = true;
   let clearChatConfirmationOpen = false;
+  let saveChatModalOpen = false;
+  let chatHistoryOpen = false;
 
   // Command palette commands
   const commands = [
+    {
+      id: "save-chat",
+      label: "Save Chat",
+      description: "Save current conversation to database",
+      shortcut: "Ctrl+S",
+      category: "Actions",
+      action: () => {
+        saveChatModalOpen = true;
+      },
+    },
+    {
+      id: "open-history",
+      label: "Open Chat History",
+      description: "View and load saved chats",
+      shortcut: "Ctrl+H",
+      category: "Actions",
+      action: () => {
+        chatHistoryOpen = true;
+      },
+    },
+    {
+      id: "new-chat",
+      label: "New Chat",
+      description: "Start a new conversation",
+      shortcut: "Ctrl+N",
+      category: "Actions",
+      action: () => chatStore.startNewChat(),
+    },
     {
       id: "toggle-rendering",
       label: "Toggle Rendering",
@@ -96,6 +128,24 @@
 
     // Global keyboard shortcuts
     function handleKeydown(e) {
+      // Ctrl+S or Cmd+S to save chat
+      if ((e.ctrlKey || e.metaKey) && e.key === "s" && !e.shiftKey) {
+        e.preventDefault();
+        saveChatModalOpen = true;
+      }
+
+      // Ctrl+H or Cmd+H to open chat history
+      if ((e.ctrlKey || e.metaKey) && e.key === "h" && !e.shiftKey) {
+        e.preventDefault();
+        chatHistoryOpen = true;
+      }
+
+      // Ctrl+N or Cmd+N to start new chat
+      if ((e.ctrlKey || e.metaKey) && e.key === "n" && !e.shiftKey) {
+        e.preventDefault();
+        chatStore.startNewChat();
+      }
+
       // Ctrl+Shift+K or Cmd+Shift+K for scratchpad
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "K") {
         e.preventDefault();
@@ -404,6 +454,23 @@
   }}
   onCancel={() => {
     clearChatConfirmationOpen = false;
+  }}
+/>
+
+<SaveChatModal
+  isOpen={saveChatModalOpen}
+  onClose={() => {
+    saveChatModalOpen = false;
+  }}
+  onSave={() => {
+    saveChatModalOpen = false;
+  }}
+/>
+
+<ChatHistory
+  isOpen={chatHistoryOpen}
+  onClose={() => {
+    chatHistoryOpen = false;
   }}
 />
 
