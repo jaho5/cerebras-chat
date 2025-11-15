@@ -106,6 +106,18 @@
       return date.toLocaleDateString();
     }
   }
+
+  onMount(() => {
+    function handleKeydown(e) {
+      if (e.key === "Escape" && isOpen) {
+        e.preventDefault();
+        onClose();
+      }
+    }
+
+    window.addEventListener("keydown", handleKeydown);
+    return () => window.removeEventListener("keydown", handleKeydown);
+  });
 </script>
 
 {#if isOpen}

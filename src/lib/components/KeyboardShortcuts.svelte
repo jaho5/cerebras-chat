@@ -21,6 +21,21 @@
       keys: ["Ctrl", "Shift", "?"],
     },
     {
+      name: "Save Chat",
+      description: "Save current conversation to database",
+      keys: ["Ctrl", "S"],
+    },
+    {
+      name: "Chat History",
+      description: "View and load saved chats",
+      keys: ["Ctrl", "H"],
+    },
+    {
+      name: "Clear Chat",
+      description: "Delete all messages in current conversation",
+      keys: ["Ctrl", "Shift", "C"],
+    },
+    {
       name: "Toggle Scratchpad",
       description: "Open/close the isolated scratchpad for experimentation",
       keys: ["Ctrl", "Shift", "K"],
@@ -44,6 +59,16 @@
       name: "Content Length - 10 minute",
       description: "Toggle 10 minute read time",
       keys: ["Alt", "3"],
+    },
+    {
+      name: "Paste and Focus",
+      description: "Focus input and paste clipboard content",
+      keys: ["Ctrl", "V"],
+    },
+    {
+      name: "Close Dialog",
+      description: "Close any open modal or sidebar",
+      keys: ["Esc"],
     },
   ];
 
