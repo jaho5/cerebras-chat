@@ -12,8 +12,9 @@ const CEREBRAS_API_URL = 'https://api.cerebras.ai/v1/chat/completions';
  * Listed by performance priority for optimal response times
  */
 const MODEL_FALLBACK_ORDER = [
-  'qwen-3-235b-a22b-thinking-2507',
+  // 'zai-glm-4.6',
   'gpt-oss-120b',
+  'qwen-3-235b-a22b-thinking-2507',
   'llama-3.3-70b',
   'qwen-3-32b',
   'llama3.1-8b',
@@ -27,8 +28,9 @@ const MODEL_FALLBACK_ORDER = [
  */
 const DEFAULT_REQUEST_CONFIG = {
   temperature: 0.7,
-  max_tokens: 65536,
-  stream: true
+  max_completion_tokens: -1,  // Use -1 for maximum length, as per Cerebras API spec
+  stream: true,
+  top_p: 1
 };
 
 /**
